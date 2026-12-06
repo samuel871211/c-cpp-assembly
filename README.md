@@ -26,3 +26,12 @@
   text    data     bss     dec     hex filename
   2240     628      12    2880     b40 unit1_ex01
   ```
+- 二補數（Two's Complement）就是現代電腦用來表示「負整數」的標準二進位編碼規則
+- 要算出某個正數的負數版本，只要記住兩步口訣：「0 和 1 全部反轉，再加 1」
+  - 以 4-bit 的 `5` 變成 `-5` 為例
+  - `+5` 的二進位：`0101`
+  - 全部反轉（0 變 1、1 變 0）：`1010`
+  - 再加 1：`1011`（這就是 -5，當成無號數讀就是 2^4 - 5）
+- Memory Alignment（記憶體對齊）與 Padding：為了效能，CPU 規定 struct 內每個欄位必須放在「自己大小」的倍數位址上（例如 8 bytes 的 `uint64_t` 必須放在 8 的倍數開頭），不足的空間會自動補空白（padding）。
+  - `BadLayout`（1 + 8 + 1）：`a` 放 offset `0`（1 byte）；`b` 必須放在 8 的倍數，因此在 `1～7` 補 7 bytes padding，`b` 放 `8～15`；`c` 放 `16`，最後為了湊滿 8 的倍數再補 7 bytes padding → 總共 24 bytes。
+  - `GoodLayout`（8 + 1 + 1）：`b` 放 `0～7`、`a` 放 `8`、`c` 放 `9`，最後補 6 bytes padding → 總共 16 bytes。
