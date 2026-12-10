@@ -15,7 +15,7 @@
 - [x] **練習 1（Memory Layout）**：印出 `text`、`data`、`bss`、`heap`、`stack` 位址，確認 stack 成長方向與 heap chunk 間距。
 - [x] **練習 2（Integer Bugs）**：寫出 signed/unsigned 比較陷阱與 Integer Overflow（模擬 `malloc(len + 1)` 溢位）。
 - [x] **練習 3（Pointer 與 String）**：不用標準函式庫，手寫簡易版 `my_strlen`、`my_strcpy`，並實驗 `struct` memory alignment 與 function pointer。
-- [ ] **練習 4（手動管理記憶體）**：用 `malloc`/`realloc`/`free` 手寫簡易動態陣列，刻意製造並觀察 Out-of-Bounds 與 Memory Leak。
+- [x] **練習 4（手動管理記憶體）**：用 `malloc`/`realloc`/`free` 手寫簡易動態陣列，刻意製造並觀察 Out-of-Bounds 與 Memory Leak。
 
 ---
 
