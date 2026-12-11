@@ -1,0 +1,24 @@
+{
+  "name": "C / Assembly / Pwn (x86-64 Ubuntu 26.04)",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "runArgs": [
+    // 允許呼叫 ptrace syscall，讓 GDB 可以 attach、設中斷點與單步追蹤程式
+    "--cap-add=SYS_PTRACE",
+    // 解除 Docker 預設的 seccomp syscall 限制，讓 GDB 能透過 personality() 關閉 ASLR 進行除錯
+    "--security-opt",
+    "seccomp=unconfined"
+  ],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools"
+      ],
+      "settings": {
+        "C_Cpp.default.compilerPath": "/usr/bin/gcc",
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  }
+}
