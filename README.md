@@ -1,9 +1,6 @@
 ## Windows 安裝 C 開發環境
 
-- 從 Microsoft Store 安裝 Windows Subsystem for Linux
-- 從 Microsoft Store 安裝 Ubuntu
-- 進入 Ubuntu 後 `sudo apt update && sudo apt install -y build-essential gdb`
-- VSCode 打開此專案，在 VSCode 的終端機輸入 wsl
+- 統一使用 .devcontainer
 - 編譯 `gcc -O0 -g -Wall -Wextra unit1_ex01_memory_layout.c -o ex01`
   - `gcc`：GNU C Compiler，把 C 原始碼編譯成 Linux 執行檔（ELF）
   - `-O0`：關閉最佳化。學記憶體與漏洞時必加；否則編譯器可能會把「看起來沒用到」的變數直接最佳化掉，或放進 register 而不放進 stack
