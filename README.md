@@ -1,7 +1,7 @@
 ## Windows 安裝 C 開發環境
 
 - 統一使用 .devcontainer
-- 編譯 `gcc -O0 -g -Wall -Wextra unit1_ex01_memory_layout.c -o ex01`
+- 編譯 `gcc -O0 -g -Wall -Wextra unit1_ex01_memory_layout.c -o output/ex01`
   - `gcc`：GNU C Compiler，把 C 原始碼編譯成 Linux 執行檔（ELF）
   - `-O0`：關閉最佳化。學記憶體與漏洞時必加；否則編譯器可能會把「看起來沒用到」的變數直接最佳化掉，或放進 register 而不放進 stack
   - `-g`：在執行檔中保留 debug symbols（變數名、C 程式碼行號），之後用 GDB 除錯時才看得到對應的 C 程式碼
